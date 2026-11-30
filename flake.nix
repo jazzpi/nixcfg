@@ -24,8 +24,6 @@
     self.submodules = true;
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
-    # Pinned before the 20260910 linux-firmware bump (see jasper-gos/sys.nix)
-    nixpkgs-old-firmware.url = "github:NixOS/nixpkgs/08beff6c9ffdca5ae00b7e38e1a25ac4e3488e6b";
     # Uncomment to use ashell flake
     # ashell = {
     #   url = "github:MalpenZibo/ashell";
@@ -52,7 +50,6 @@
     {
       nixpkgs,
       nixpkgs-unstable,
-      nixpkgs-old-firmware,
       home-manager,
       ...
     }@inputs:
@@ -112,7 +109,6 @@
 
       mkPkgs = host: import ./util/mk-pkgs.nix nixpkgs host.arch;
       mkPkgsUnstable = host: import ./util/mk-pkgs.nix nixpkgs-unstable host.arch;
-      mkPkgsOldFirmware = host: import ./util/mk-pkgs.nix nixpkgs-old-firmware host.arch;
       mkTemplateFile = pkgs: import "${paths.store.lib}/template-file.nix" { inherit pkgs; };
 
       optionalExists = path: lib.optional (builtins.pathExists path) path;
@@ -126,7 +122,6 @@
               paths
               ;
             pkgs-unstable = mkPkgsUnstable host;
-            pkgs-old-firmware = mkPkgsOldFirmware host;
             templateFile = mkTemplateFile (mkPkgs host);
           };
           modules = [
