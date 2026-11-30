@@ -1,6 +1,5 @@
 {
   pkgs,
-  pkgs-stable,
   lib,
   config,
   ...
@@ -13,15 +12,12 @@
   };
 
   config = lib.mkIf config.j.programming.emacs.enable {
-    home.packages =
-      (with pkgs; [
-        emacs
-        emacs-all-the-icons-fonts
-      ])
+    home.packages = with pkgs; [
+      emacs
+      emacs-all-the-icons-fonts
       # I only really use Emacs for TeX
-      ++ (with pkgs-stable; [
-        texliveFull
-      ]);
+      texliveFull
+    ];
     # TODO: Doom Emacs setup
   };
 }

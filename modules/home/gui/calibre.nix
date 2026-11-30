@@ -1,12 +1,9 @@
 {
   lib,
   config,
-  pkgs-stable,
+  pkgs,
   ...
 }:
-let
-  pkgs = pkgs-stable;
-in
 {
   options.j.gui.calibre = {
     enable = lib.mkEnableOption "Calibre" // {

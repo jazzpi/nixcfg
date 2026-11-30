@@ -2,6 +2,7 @@
   lib,
   config,
   pkgs,
+  pkgs-unstable,
   ...
 }:
 {
@@ -12,6 +13,7 @@
   config = lib.mkIf config.j.programming.zed.enable {
     programs.zed-editor = {
       enable = true;
+      package = pkgs-unstable.zed-editor;
       extraPackages = with pkgs; [
         nil
         asm-lsp

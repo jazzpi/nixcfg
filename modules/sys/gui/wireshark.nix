@@ -1,7 +1,7 @@
 {
   lib,
   config,
-  pkgs-stable,
+  pkgs,
   host,
   ...
 }:
@@ -15,8 +15,7 @@
   config = lib.mkIf config.j.gui.wireshark.enable {
     programs.wireshark = {
       enable = true;
-      # FIXME: hash mismatch on unstable
-      package = pkgs-stable.wireshark;
+      package = pkgs.wireshark;
     };
     users.users.${host.user.name}.extraGroups = [ "wireshark" ];
   };

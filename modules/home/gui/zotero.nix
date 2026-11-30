@@ -1,8 +1,7 @@
 {
   lib,
   config,
-  # FIXME: zotero is broken on unstable
-  pkgs-stable,
+  pkgs,
   ...
 }:
 {
@@ -11,7 +10,7 @@
   };
 
   config = lib.mkIf config.j.gui.zotero.enable {
-    home.packages = with pkgs-stable; [
+    home.packages = with pkgs; [
       zotero
     ];
   };

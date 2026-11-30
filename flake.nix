@@ -22,17 +22,17 @@
 
   inputs = {
     self.submodules = true;
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
-    nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-25.11";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    nixpkgs-unstable.url = "github:NixOS/nixpkgs/nixos-unstable";
     # Pinned before the 20260910 linux-firmware bump (see jasper-gos/sys.nix)
     nixpkgs-old-firmware.url = "github:NixOS/nixpkgs/08beff6c9ffdca5ae00b7e38e1a25ac4e3488e6b";
     # Uncomment to use ashell flake
     # ashell = {
     #   url = "github:MalpenZibo/ashell";
-    #   # Whenever nixpkgs changes, we have to rebuild all of the Cargo deps
-    #   inputs.nixpkgs.follows = "nixpkgs-stable";
+    #   inputs.nixpkgs.follows = "nixpkgs";
     # };
     home-manager = {
+      # TODO: switch to release-26.11 once it's branched off (master is still 26.11)
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
@@ -51,7 +51,7 @@
   outputs =
     {
       nixpkgs,
-      nixpkgs-stable,
+      nixpkgs-unstable,
       nixpkgs-old-firmware,
       home-manager,
       ...
@@ -111,7 +111,7 @@
         };
 
       mkPkgs = host: import ./util/mk-pkgs.nix nixpkgs host.arch;
-      mkPkgsStable = host: import ./util/mk-pkgs.nix nixpkgs-stable host.arch;
+      mkPkgsUnstable = host: import ./util/mk-pkgs.nix nixpkgs-unstable host.arch;
       mkPkgsOldFirmware = host: import ./util/mk-pkgs.nix nixpkgs-old-firmware host.arch;
       mkTemplateFile = pkgs: import "${paths.store.lib}/template-file.nix" { inherit pkgs; };
 
@@ -125,7 +125,7 @@
               host
               paths
               ;
-            pkgs-stable = mkPkgsStable host;
+            pkgs-unstable = mkPkgsUnstable host;
             pkgs-old-firmware = mkPkgsOldFirmware host;
             templateFile = mkTemplateFile (mkPkgs host);
           };
@@ -157,7 +157,7 @@
               host
               paths
               ;
-            pkgs-stable = mkPkgsStable host;
+            pkgs-unstable = mkPkgsUnstable host;
             templateFile = mkTemplateFile pkgs_;
           };
         };
@@ -172,7 +172,7 @@
       }) hosts;
       packages.x86_64-linux = import ./default.nix {
         pkgs = mkPkgs { arch = "x86_64-linux"; };
-        pkgs-stable = mkPkgsStable { arch = "x86_64-linux"; };
+        pkgs-unstable = mkPkgsUnstable { arch = "x86_64-linux"; };
       };
     };
 }

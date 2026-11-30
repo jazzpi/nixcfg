@@ -1,4 +1,4 @@
-{ pkgs, pkgs-stable, ... }:
+{ pkgs, ... }:
 {
   home.stateVersion = "24.11";
 
@@ -11,15 +11,10 @@
   };
   j.gui.gimp.enable = true;
 
-  home.packages = (
-    with pkgs;
-    [
-      stm32cubemx
-      kicad
-      # ])
-      # ++ (with pkgs-stable; [
-    ]
-  );
+  home.packages = with pkgs; [
+    stm32cubemx
+    kicad
+  ];
 
   services.kanshi = {
     enable = true;

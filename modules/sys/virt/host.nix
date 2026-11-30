@@ -1,7 +1,6 @@
 {
   config,
   pkgs,
-  pkgs-stable,
   lib,
   host,
   ...
@@ -22,20 +21,17 @@
       "kvm"
     ];
 
-    environment.systemPackages =
-      (with pkgs; [
-        virt-viewer
-        spice
-        spice-gtk
-        spice-protocol
-        win-spice
-        adwaita-icon-theme
-        quickemu
-        samba
-      ])
-      ++ (with pkgs-stable; [
-        virtio-win
-      ]);
+    environment.systemPackages = with pkgs; [
+      virt-viewer
+      spice
+      spice-gtk
+      spice-protocol
+      win-spice
+      adwaita-icon-theme
+      quickemu
+      samba
+      virtio-win
+    ];
 
     programs.virt-manager.enable = true;
 

@@ -1,7 +1,6 @@
 {
   inputs,
   pkgs,
-  pkgs-stable,
   config,
   ...
 }:
@@ -88,7 +87,6 @@
   };
 
   j.gui.drawio.enable = true;
-  j.gui.zotero.enable = true;
   j.gui.obs.enable = true;
   j.gui.satobs.enable = true;
   j.sdr.enable = true;
@@ -107,19 +105,11 @@
           libxinerama
         ];
       })
+      minicom
+      freecad
+      bottles
     ])
-    ++ (
-      with pkgs-stable;
-      [
-        # These (or their dependencies) seem to be broken in unstable
-        # see https://github.com/NixOS/nixpkgs/issues/475479
-        minicom
-        freecad
-        # openldap dependecy broken on unstable
-        bottles
-      ]
-      ++ [
-        inputs.rstrf.packages.${pkgs.stdenv.hostPlatform.system}.default
-      ]
-    );
+    ++ [
+      inputs.rstrf.packages.${pkgs.stdenv.hostPlatform.system}.default
+    ];
 }

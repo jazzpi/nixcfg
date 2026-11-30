@@ -38,6 +38,8 @@ stdenv.mkDerivation {
     "GIT_VERSION=vUnknown"
     "CC_LINUX=${stdenv.cc.targetPrefix}cc"
   ];
+  # raylib 6 removed the deprecated GetMouseRay alias.
+  env.NIX_CFLAGS_COMPILE = "-DGetMouseRay=GetScreenToWorldRay";
   # Needs a space, which makeFlags would word-split.
   preBuild = ''
     mkdir -p build bin

@@ -7,13 +7,13 @@ let
 in
 {
   pkgs ? mkPkgs "nixpkgs",
-  pkgs-stable ? mkPkgs "nixpkgs-stable",
+  pkgs-unstable ? mkPkgs "nixpkgs-unstable",
 }:
 {
   oscarwatch = pkgs.callPackage ./packages/oscarwatch { };
   openocd-git = pkgs.callPackage ./packages/openocd-git { };
   stm32cubeprog = pkgs.callPackage ./packages/stm32cubeprog { };
-  gr-satellites = pkgs-stable.callPackage ./packages/gr-satellites { };
+  gr-satellites = pkgs.callPackage ./packages/gr-satellites { };
   yamcs-studio = pkgs.callPackage ./packages/yamcs-studio { };
   pgplot = pkgs.callPackage ./packages/pgplot { };
   strf = pkgs.callPackage ./packages/strf { };

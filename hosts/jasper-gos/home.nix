@@ -1,7 +1,6 @@
 {
   inputs,
   pkgs,
-  pkgs-stable,
   config,
   ...
 }:
@@ -158,10 +157,6 @@ in
       protonup-qt
       umu-launcher
       kicad
-    ])
-    ++ (with pkgs-stable; [
-      # These (or their dependencies) seem to be broken in unstable
-      # see https://github.com/NixOS/nixpkgs/issues/475479
       minicom
       freecad
       empty-epsilon

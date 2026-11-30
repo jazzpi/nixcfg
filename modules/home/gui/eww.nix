@@ -1,6 +1,5 @@
 {
   pkgs,
-  pkgs-stable,
   lib,
   config,
   paths,
@@ -31,11 +30,7 @@
   };
 
   config = lib.mkIf config.j.gui.eww.enable {
-    programs.eww = {
-      enable = true;
-      # FIXME: Unstable eww duplicates the bars
-      package = pkgs-stable.eww;
-    };
+    programs.eww.enable = true;
     xdg.configFile."eww/eww.yuck".source = "${paths.store.dots}/eww/eww.yuck";
     xdg.configFile."eww/eww.scss".source = "${paths.store.dots}/eww/eww.scss";
     xdg.configFile."eww/scripts".source = "${paths.store.dots}/eww/scripts";
