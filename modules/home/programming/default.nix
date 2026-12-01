@@ -15,6 +15,7 @@
     ./vscode.nix
     ./emacs.nix
     ./zed.nix
+    ./neovim.nix
     ./magit.nix
     ./llm.nix
   ];
