@@ -18,11 +18,11 @@
 }:
 stdenv.mkDerivation (finalAttrs: {
   pname = "astroimagej";
-  version = "6.0.11.00";
+  version = "6.1.1.00";
 
   src = fetchurl {
     url = "https://github.com/AstroImageJ/astroimagej/releases/download/${finalAttrs.version}/AstroImageJ-${finalAttrs.version}-linux-x64.tgz";
-    sha256 = "sha256-bWQg6sOjo/n5NCjWpECoG16CYnrmtH3Qyu4J8QSYe24=";
+    sha256 = "sha256-spS0GyGS/v3E+59mj1zY5kRLiNcyR3h944uNuHTZYXI=";
   };
 
   nativeBuildInputs = [

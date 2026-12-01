@@ -30,8 +30,7 @@
     #   inputs.nixpkgs.follows = "nixpkgs";
     # };
     home-manager = {
-      # TODO: switch to release-26.11 once it's branched off (master is still 26.11)
-      url = "github:nix-community/home-manager";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     waveforms = {
