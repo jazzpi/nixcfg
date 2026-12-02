@@ -17,6 +17,7 @@
       (writeShellScriptBin "git-add-id" (builtins.readFile "${paths.store.dots-repo}/bin/git-add-id"))
       (writeShellScriptBin "git-use-id" (builtins.readFile "${paths.store.dots-repo}/bin/git-use-id"))
       pre-commit
+      glab
     ];
 
     programs.git = {
@@ -46,5 +47,6 @@
       signing.format = null;
       lfs.enable = true;
     };
+    programs.gh.enable = true;
   };
 }
