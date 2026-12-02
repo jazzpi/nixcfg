@@ -40,6 +40,13 @@
         nil
         statix
         nixfmt
+        # Debug adapter: the package only ships it inside the VS Code extension tree
+        (linkFarm "codelldb" [
+          {
+            name = "bin/codelldb";
+            path = "${vscode-extensions.vadimcn.vscode-lldb}/share/vscode/extensions/vadimcn.vscode-lldb/adapter/codelldb";
+          }
+        ])
       ];
     };
 
