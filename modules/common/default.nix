@@ -1,5 +1,7 @@
 { lib, config, ... }:
 {
+  imports = [ ./workarounds.nix ];
+
   options.j = {
     location = lib.mkOption {
       type = with lib.types; attrsOf (either str float);
