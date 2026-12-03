@@ -15,6 +15,14 @@ return {
         port = "${port}",
         executable = { command = "codelldb", args = { "--port", "${port}" } },
       }
+      -- codelldb sends no `thread` events, and nvim-dap only learns about threads from those or
+      -- from a stop, so pausing a process that never stopped finds no thread to pause. Asking
+      -- once while running yields a placeholder thread 0, which codelldb accepts for `pause`.
+      require("dap").listeners.after.configurationDone["codelldb-threads"] = function(session)
+        if session.config.type == "codelldb" then
+          session:update_threads(function() end)
+        end
+      end
     end,
   },
 }
