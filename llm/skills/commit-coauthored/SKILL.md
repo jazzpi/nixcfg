@@ -1,6 +1,6 @@
 ---
 name: commit-coauthored
-description: Writes a commit message for changes co-authored by Claude and the user.
+description: Writes a commit message for changes co-authored by Claude and the user. DO NOT USE THIS SKILL UNPROMPTED.
 ---
 
 Claude and the user have collaborated on a change to a codebase. Now we need to write a commit message for the combined changes.
