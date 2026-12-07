@@ -346,7 +346,7 @@ in
               (niri-action-o "bracketright" "Consume/expel right" "consume-or-expel-window-right")
               (niri-action-o "f" "Maximize" "maximize-column")
               (niri-action-o "F" "Fullscreen" "fullscreen-window")
-              (niri-action-o "t" "Tab column" "toggle-column-tabbed-display")
+              (niri-action-o "w" "Tab column" "toggle-column-tabbed-display")
               # Workspaces
               (niri-action-o "u" "WS: Focus down" "focus-workspace-down")
               (niri-action-o "i" "WS: Focus up" "focus-workspace-up")
@@ -360,18 +360,12 @@ in
               # For these, keep_open doesn't really work because the overlay
               # will remain on the original monitor. So instead, we re-open the
               # overlay after executing the action.
-              (niri-action-r "w" "M: Focus up" "focus-monitor-up")
-              (niri-action-r "a" "M: Focus left" "focus-monitor-left")
-              (niri-action-r "s" "M: Focus down" "focus-monitor-down")
-              (niri-action-r "d" "M: Focus right" "focus-monitor-right")
-              (niri-action-r "W" "M: Move up" "move-column-to-monitor-up")
-              (niri-action-r "A" "M: Move left" "move-column-to-monitor-left")
-              (niri-action-r "S" "M: Move down" "move-column-to-monitor-down")
-              (niri-action-r "D" "M: Move right" "move-column-to-monitor-right")
-              (niri-action-r "Ctrl+w" "M: Move WS up" "move-workspace-to-monitor-up")
-              (niri-action-r "Ctrl+a" "M: Move WS left" "move-workspace-to-monitor-left")
-              (niri-action-r "Ctrl+s" "M: Move WS down" "move-workspace-to-monitor-down")
-              (niri-action-r "Ctrl+d" "M: Move WS right" "move-workspace-to-monitor-right")
+              (niri-action-r "o" "M: Focus next" "focus-monitor-next")
+              (niri-action-r "p" "M: Focus previous" "focus-monitor-previous")
+              (niri-action-r "O" "M: Move up" "move-column-to-monitor-next")
+              (niri-action-r "P" "M: Move left" "move-column-to-monitor-previous")
+              (niri-action-r "Ctrl+o" "M: Move WS up" "move-workspace-to-monitor-next")
+              (niri-action-r "Ctrl+p" "M: Move WS left" "move-workspace-to-monitor-previous")
               # Close niri overview without keep_open -> close overview &
               # which-key at the same time
               (niri-action cfg.overview-key "Close overview" "close-overview")
