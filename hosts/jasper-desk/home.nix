@@ -90,13 +90,13 @@
   j.gui.obs.enable = true;
   j.gui.satobs.enable = true;
   j.sdr.enable = true;
+  j.kicad.enable = true;
   home.packages =
     (with pkgs; [
       stm32cubemx
       gimp3-with-plugins
       distrobox
       ckan
-      kicad
       (prismlauncher.override {
         # JNativeHook (used by the mcsrfairplay mod) links against these
         additionalLibs = [

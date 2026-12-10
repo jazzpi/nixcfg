@@ -26,6 +26,7 @@ in
   j.gui.keepass.enable = true;
   j.gui.obs.enable = true;
   j.sdr.enable = true;
+  j.kicad.enable = true;
   j.gui.satobs.enable = true;
   j.gui.libreoffice.enable = true;
 
@@ -156,7 +157,6 @@ in
       grafanactl
       protonup-qt
       umu-launcher
-      kicad
       minicom
       freecad
       empty-epsilon

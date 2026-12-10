@@ -10,10 +10,10 @@
     ];
   };
   j.gui.gimp.enable = true;
+  j.kicad.enable = true;
 
   home.packages = with pkgs; [
     stm32cubemx
-    kicad
   ];
 
   services.kanshi = {

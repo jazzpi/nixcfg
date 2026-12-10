@@ -13,6 +13,7 @@
     ./slip.nix
     ./yazi.nix
     ./sdr.nix
+    ./kicad.nix
   ];
 
   config = {
