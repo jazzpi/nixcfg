@@ -1,0 +1,31 @@
+--- a/kipy/client.py
++++ b/kipy/client.py
+@@ -18,6 +18,7 @@
+ # OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+ # SOFTWARE.
+ 
++import threading
+ from typing import TypeVar
+ 
+ import pynng
+@@ -34,6 +35,7 @@
+         self._kicad_token = kicad_token
+         self._timeout_ms = timeout_ms
+         self._connected = False
++        self._lock = threading.Lock()
+ 
+     def _connect(self):
+         if self._connected:
+@@ -58,6 +60,12 @@
+     R = TypeVar("R", bound=Message)
+ 
+     def send(self, command: Message, response_type: type[R]) -> R:
++        # A REQ socket allows only one request in flight: a concurrent send cancels the
++        # pending one, and replies can end up with the wrong caller.
++        with self._lock:
++            return self._send(command, response_type)
++
++    def _send(self, command: Message, response_type: type[R]) -> R:
+         if not self._connected:
+             self._connect()
+ 

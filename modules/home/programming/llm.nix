@@ -126,7 +126,10 @@ with lib;
       programs.claude-code = {
         enable = true;
         package = llmPkgs.claude-code;
-        skills = "${paths.store.llm}/skills/";
+        # An attrset rather than the directory, so other modules can add skills too.
+        skills = lib.mapAttrs (name: _: "${paths.store.llm}/skills/${name}") (
+          lib.filterAttrs (_: type: type == "directory") (builtins.readDir "${paths.store.llm}/skills")
+        );
         agents = researchAgents;
         rules = lib.genAttrs [ "code-style" "behavior" ] (
           name: builtins.readFile "${paths.store.llm}/rules/${name}.md"

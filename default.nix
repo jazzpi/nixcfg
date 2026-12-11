@@ -22,4 +22,5 @@ in
   astroimagej = pkgs.callPackage ./packages/astroimagej { };
   tlescope = pkgs.callPackage ./packages/tlescope { };
   claude-devtools = pkgs.callPackage ./packages/claude-devtools { };
+  kicad-mcp-pro = pkgs.callPackage ./packages/kicad-mcp-pro { };
 }
