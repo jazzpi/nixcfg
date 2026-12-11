@@ -12,6 +12,7 @@ in
 {
   oscarwatch = pkgs.callPackage ./packages/oscarwatch { };
   openocd-git = pkgs.callPackage ./packages/openocd-git { };
+  gpredict-git = pkgs.callPackage ./packages/gpredict-git { };
   stm32cubeprog = pkgs.callPackage ./packages/stm32cubeprog { };
   gr-satellites = pkgs.callPackage ./packages/gr-satellites { };
   yamcs-studio = pkgs.callPackage ./packages/yamcs-studio { };
