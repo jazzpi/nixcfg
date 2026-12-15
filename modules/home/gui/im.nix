@@ -1,5 +1,6 @@
 {
   pkgs,
+  pkgs-unstable,
   lib,
   config,
   ...
@@ -77,8 +78,8 @@
         {
           name = "Discord";
           configName = "discord";
-          pkg = pkgs.discord;
-          exec = "${pkgs.discord}/bin/discord";
+          pkg = pkgs-unstable.discord;
+          exec = "${pkgs-unstable.discord}/bin/discord";
           icon = "discord";
         }
         {
@@ -98,6 +99,17 @@
     in
     {
       home.packages = lib.mapAttrsToList (name: x: x.pkg) enabled;
+      j.workarounds = lib.mkIf cfg.discord.enable {
+        discord-unstable = {
+          reason = "Discord comes from unstable because release-26.11 backported 1.0.171 without the matching updater fix (nixpkgs 6199c76f81d2), so stable's Discord crashes with \"Cannot find module 'discord_desktop_core'\". Switch j.gui.im.discord back to pkgs once that fix is on release-26.11.";
+          link = "https://github.com/NixOS/nixpkgs/commits/release-26.11/pkgs/by-name/di/discord";
+          reviewBy = "20270111";
+          whileVersion = {
+            package = pkgs.discord;
+            version = "1.0.171";
+          };
+        };
+      };
       xdg.desktopEntries = builtins.mapAttrs (name: x: {
         name = x.name;
         exec = x.exec;
