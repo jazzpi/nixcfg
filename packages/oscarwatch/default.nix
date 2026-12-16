@@ -43,11 +43,11 @@ let
 in
 stdenv.mkDerivation rec {
   pname = "oscarwatch";
-  version = "1.1.11";
+  version = "1.1.13";
 
   src = fetchurl {
     url = "https://github.com/magicbug/OscarWatch-Tracker/releases/download/v${version}/OscarWatch-${version}-linux-x64.tar.gz";
-    sha256 = "sha256-HPEGEfEff9yIM0DmxepzJrjHTxJRTTsPGu+vLgLSgr4=";
+    sha256 = "sha256-E9+x6k6wwulTj20lNtaeM4JMxfPY0E0CcL1eRyw007g=";
   };
 
   # The release tarball doesn't include the icon
