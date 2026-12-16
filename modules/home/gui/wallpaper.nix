@@ -63,6 +63,8 @@ in
         };
         Service = {
           ExecStart = "${wpaperd}/bin/wpaperd -v";
+          Restart = "on-failure";
+          RestartSec = 2;
         };
       };
       "wpaperd@" = {
@@ -73,6 +75,8 @@ in
         };
         Service = {
           ExecStart = "${wpaperd}/bin/wpaperd -v -c \${XDG_CONFIG_HOME}/wpaperd/%i.toml";
+          Restart = "on-failure";
+          RestartSec = 2;
         };
       };
       set-wallpaper = {
