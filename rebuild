@@ -106,7 +106,7 @@ if [ "$BUILD_SYSTEM" = true ]; then
     fi
 
     echo "Rebuilding NixOS configuration..."
-    nh os $build_cmd "$SCRIPT_PATH$FLAKE_TAG" $@ -- --impure --no-warn-dirty --accept-flake-config
+    nh os $build_cmd "git+file://$SCRIPT_PATH?submodules=1$FLAKE_TAG" $@ -- --impure --no-warn-dirty --accept-flake-config
 fi
 
 if [ "$BUILD_HOME" = true ]; then
@@ -119,5 +119,5 @@ if [ "$BUILD_HOME" = true ]; then
     if [ "$SCRIPT_PATH" != "$HOME/nixcfg" ]; then
         fatal "Repository must be in $HOME/nixcfg"
     fi
-    nh home $build_cmd "$SCRIPT_PATH$FLAKE_TAG" $@ -- --no-warn-dirty --accept-flake-config
+    nh home $build_cmd "git+file://$SCRIPT_PATH?submodules=1$FLAKE_TAG" $@ -- --no-warn-dirty --accept-flake-config
 fi
