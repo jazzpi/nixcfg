@@ -16,13 +16,13 @@ let
 in
 stdenv.mkDerivation (finalAttrs: {
   pname = "claude-devtools";
-  version = "0.5.0";
+  version = "0.6.0";
 
   src = fetchFromGitHub {
     owner = "matt1398";
     repo = "claude-devtools";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-+FqdFMeyZOL9HV5OfNdzSn5QE/d3vveO4QEYfk0WT38=";
+    hash = "sha256-f0XB9UMjbtHHB0cpsR2UIudAVdc9CCY/Mtt1PWTNjwc=";
   };
 
   pnpmDeps = fetchPnpmDeps {
