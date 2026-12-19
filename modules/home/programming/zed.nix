@@ -71,6 +71,12 @@
           };
         }
         {
+          context = "vim_mode == normal && Editor && multibuffer";
+          bindings = {
+            "g shift-space" = "editor::OpenExcerptsSplit";
+          };
+        }
+        {
           context = "Editor";
           bindings = {
             "alt-q" = "editor::Rewrap";
