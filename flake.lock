@@ -270,6 +270,22 @@
         "type": "github"
       }
     },
+    "nixpkgs_4": {
+      "locked": {
+        "lastModified": 1798117420,
+        "narHash": "sha256-3JbMOm22c9+edqJPdHHyrNy2zn7h1H2W5NJuYBT8C/M=",
+        "owner": "NixOS",
+        "repo": "nixpkgs",
+        "rev": "c6886d43ba48ee635b6fdd0959ce725b4d72efd2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "NixOS",
+        "ref": "nixpkgs-unstable",
+        "repo": "nixpkgs",
+        "type": "github"
+      }
+    },
     "root": {
       "inputs": {
         "home-manager": "home-manager",
@@ -278,6 +294,7 @@
         "nixpkgs": "nixpkgs_2",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "rstrf": "rstrf",
+        "tidaLuna": "tidaLuna",
         "waveforms": "waveforms"
       }
     },
@@ -327,6 +344,24 @@
       "original": {
         "owner": "nix-systems",
         "repo": "default",
+        "type": "github"
+      }
+    },
+    "tidaLuna": {
+      "inputs": {
+        "nixpkgs": "nixpkgs_4"
+      },
+      "locked": {
+        "lastModified": 1795930279,
+        "narHash": "sha256-PfubjmEh7ZSJnLZSWqUWoDLf0SgqufmAaO5Z/bigI1Y=",
+        "owner": "Inrixia",
+        "repo": "TidaLuna",
+        "rev": "f6bb983f2df55533db1ac3fe52ca21a93e4c7fa2",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Inrixia",
+        "repo": "TidaLuna",
         "type": "github"
       }
     },

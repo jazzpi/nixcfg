@@ -43,6 +43,10 @@
       url = "github:marienz/nix-doom-emacs-unstraightened";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    tidaLuna = {
+      url = "github:Inrixia/TidaLuna";
+      # Following nixpkgs here breaks the pnpm dependency hashes
+    };
   };
 
   outputs =
