@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ pkgs, config, ... }:
 {
   home.stateVersion = "24.11";
 
@@ -11,6 +11,9 @@
   };
   j.gui.gimp.enable = true;
   j.kicad.enable = true;
+  j.programming.zed.enable = true;
+
+  programs.firefox.configPath = "${config.xdg.configHome}/mozilla/firefox";
 
   home.packages = with pkgs; [
     stm32cubemx
