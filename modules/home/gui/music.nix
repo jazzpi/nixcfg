@@ -37,7 +37,25 @@ in
       ];
     })
     (mkIf cfg.tidal.enable {
-      programs.tidaluna.enable = true;
+      programs.tidaluna = {
+        enable = true;
+        package = pkgs.callPackage "${inputs.tidaLuna}/nix/linux-package.nix" {
+          callPackage =
+            path: args:
+            pkgs.callPackage path (
+              args
+              // {
+                fetchPnpmDeps =
+                  a: pkgs.fetchPnpmDeps (a // { hash = "sha256-b+8XHzitHRDjd4lF9WGROPpkOmqJSMyZY88laXn2+mc="; });
+              }
+            );
+        };
+      };
+      j.workarounds.tidal-hash = {
+        reason = "TidaLuna's pnpm hashes are broken";
+        link = "https://github.com/Inrixia/TidaLuna/issues/361";
+        reviewBy = "20270103";
+      };
     })
   ];
 
