@@ -36,34 +36,16 @@
     enable = true;
     settings = [
       {
-        profile.name = "desk-all";
+        profile.name = "desk-main";
         profile.outputs = [
           {
-            criteria = "HDMI-A-1";
+            criteria = "*UWQHD*";
             position = "0,0";
-            scale = 1.0;
           }
           {
-            criteria = "DP-1";
-            position = "400,1080";
-            mode = "3440x1440@100Hz";
-          }
-          {
-            criteria = "DP-2";
-            position = "1920,0";
-          }
-        ];
-      }
-      {
-        profile.name = "desk-dp-only";
-        profile.outputs = [
-          {
-            criteria = "DP-1";
-            position = "400,1080";
-          }
-          {
-            criteria = "DP-2";
-            position = "1920,0";
+            criteria = "*ASUS PB238*";
+            position = "3440,-480";
+            transform = "90";
           }
         ];
       }
@@ -71,14 +53,9 @@
         profile.name = "tv-nomain";
         profile.outputs = [
           {
-            criteria = "DENON, Ltd. DENON-AVAMP 0x01010101";
+            criteria = "DENON*";
             position = "0,0";
             scale = 1.5;
-          }
-          {
-            criteria = "DP-2";
-            position = "1280,0";
-            scale = 1.0;
           }
         ];
       }
