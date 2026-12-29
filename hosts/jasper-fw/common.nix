@@ -10,6 +10,7 @@
     gui.hypr.land.enable = true;
     gui.niri.enable = true;
     gui.logic.enable = true;
+    personal.enable = true;
     work.enable = true;
   };
 }

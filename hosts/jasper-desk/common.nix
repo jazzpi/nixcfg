@@ -9,6 +9,7 @@
     networking.can = true;
     gui.hypr.land.enable = true;
     gui.niri.enable = true;
+    personal.enable = true;
     work.enable = true;
     gui.nvidia.enable = true;
   };

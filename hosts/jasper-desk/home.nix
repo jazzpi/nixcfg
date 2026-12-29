@@ -8,7 +8,6 @@
   home.stateVersion = "24.11";
   programs.firefox.configPath = "${config.xdg.configHome}/mozilla/firefox";
 
-  j.personal.enable = true;
   j.gui.firefox.defaultProfile = "personal";
   j.networking.can = true;
   j.gui.im.slack.autostart = false;
