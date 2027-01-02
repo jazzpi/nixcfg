@@ -17,13 +17,13 @@ stdenv.mkDerivation {
   # OpenOCD has no releases newer than 0.12.0 (2023), but development has
   # continued upstream (e.g. S32K support). Track a pinned commit until a
   # new release ships.
-  version = "0-unstable-2026-12-24";
+  version = "0-unstable-2026-12-31";
 
   src = fetchFromGitHub {
     owner = "openocd-org";
     repo = "openocd";
-    rev = "3afb6b9124348ddcf9937990b5468fbe36e496a6";
-    hash = "sha256-2cc/ZXhU6CoxI9rVBFrFtd5Thm/ZmQDdikr5HNtYkbM=";
+    rev = "52c635b5c99385f2672ebdeccc794c2a36b6a2c4";
+    hash = "sha256-AEVWUvUnCzYfMw5J4R8nxzlcJSZNoo+MN9SvUZws1/o=";
   };
 
   nativeBuildInputs = [
